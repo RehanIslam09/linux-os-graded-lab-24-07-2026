@@ -1,0 +1,51 @@
+Question 3 - Secure File Processing Using Linux System Calls
+=============================================================
+
+Command:
+gcc employee_records.c -o employee_records
+
+Result:
+The C program compiled successfully and generated the
+employee_records executable.
+
+-------------------------------------------------------------
+
+Command:
+./employee_records
+
+Output:
+
+Employee records written successfully.
+Employee 2 updated successfully.
+Retrieved Employee: ID=3, Name=Charlie, Salary=70000.00
+File closed successfully.
+
+-------------------------------------------------------------
+
+Command:
+ls -l employees.dat
+
+Observed Output:
+
+-rw------- 1 rehan rehan 192 Jul 18 13:03 employees.dat
+
+-------------------------------------------------------------
+
+Final Result:
+
+The program successfully created the employees.dat file and
+stored employee records using the write() system call.
+
+The second employee record was updated directly by moving the
+file offset with lseek(), avoiding the need to rewrite the
+entire file.
+
+The third employee record was retrieved directly using lseek()
+and read(), demonstrating efficient random access.
+
+Finally, close() released the file descriptor after all file
+operations were completed.
+
+The program successfully demonstrated the use of open(),
+write(), lseek(), read(), and close() for low-level Linux
+file processing.

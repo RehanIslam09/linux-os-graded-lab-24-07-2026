@@ -1,0 +1,85 @@
+Question 4 - Real-Time Log Monitoring Pipeline
+===============================================
+
+Command:
+touch sample.log
+
+Result:
+The sample.log file was created for simulating real-time
+server log entries.
+
+------------------------------------------------------------
+
+Command:
+tail -f sample.log 2>/dev/null | grep --line-buffered "ERROR" | tee -a error_report.txt
+
+Result:
+The command started monitoring sample.log continuously.
+Only log entries containing the word ERROR were displayed
+and appended to error_report.txt.
+
+------------------------------------------------------------
+
+Commands executed from a second terminal:
+
+echo "INFO Server started successfully" >> sample.log
+echo "ERROR Database connection failed" >> sample.log
+echo "INFO User logged in" >> sample.log
+echo "ERROR Request timeout" >> sample.log
+
+------------------------------------------------------------
+
+Real-Time Monitoring Output:
+
+ERROR Database connection failed
+ERROR Request timeout
+
+The INFO messages were filtered out by grep and were not
+displayed by the monitoring pipeline.
+
+------------------------------------------------------------
+
+Command:
+Ctrl+C
+
+Result:
+The continuous real-time monitoring process was stopped.
+
+------------------------------------------------------------
+
+Command:
+sed -i '/Placeholder error report for Question 4./d' error_report.txt
+
+Result:
+The temporary placeholder line was removed from the report
+file so that it contains only the actual ERROR messages
+captured during execution.
+
+------------------------------------------------------------
+
+Command:
+cat error_report.txt
+
+Output:
+
+ERROR Database connection failed
+ERROR Request timeout
+
+------------------------------------------------------------
+
+Final Result:
+
+The pipeline successfully monitored newly appended log
+entries using tail -f.
+
+grep filtered the incoming stream so that only ERROR
+messages were processed.
+
+tee displayed the filtered errors in real time while also
+appending them to error_report.txt.
+
+Standard error from tail was redirected to /dev/null using
+2>/dev/null to suppress unnecessary diagnostic output.
+
+The final error report contains only the ERROR messages
+detected during log monitoring.

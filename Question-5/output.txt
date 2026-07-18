@@ -1,0 +1,83 @@
+Question 5 - vi/vim Crash Recovery Mechanisms
+==============================================
+
+Configuration File:
+critical_config.conf
+
+File Contents:
+
+server_port=8080
+database_host=localhost
+max_connections=100
+
+------------------------------------------------------------
+
+Command:
+vi critical_config.conf
+
+Result:
+The critical configuration file was opened for editing using
+the vi/vim text editor.
+
+------------------------------------------------------------
+
+Command executed inside vi/vim:
+:w
+
+Result:
+The current contents of the editing buffer were written to
+critical_config.conf.
+
+------------------------------------------------------------
+
+Command:
+vi -r
+
+Result:
+The command was used to check for files with available
+recovery information.
+
+------------------------------------------------------------
+
+Command:
+vi -r critical_config.conf
+
+Observed Output:
+
+E305: No swap file found for critical_config.conf
+
+------------------------------------------------------------
+
+Explanation:
+
+The recovery attempt did not find a swap file because the
+test editing session did not end through an actual unexpected
+system or editor crash that left recoverable swap data behind.
+
+In a real crash scenario, vi/vim may leave a swap file
+containing recovery information. The vi -r command can then
+be used to attempt recovery of unsaved modifications.
+
+------------------------------------------------------------
+
+Final Result:
+
+The experiment demonstrated how vi/vim recovery can be
+attempted using the -r option.
+
+Swap files are useful for recovering unsaved editing data
+after abnormal termination.
+
+Undo history can reverse recent modifications, while
+persistent undo can preserve editing history between sessions
+when supported and enabled.
+
+Registers can temporarily preserve copied, deleted, or
+modified text but are not a primary crash-recovery mechanism.
+
+Backup files preserve previous saved versions and provide
+an additional recovery option.
+
+For critical configuration files, the most reliable strategy
+is to combine frequent saves, swap-file recovery, persistent
+undo, backup files, and version control such as Git.

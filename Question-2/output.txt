@@ -1,0 +1,46 @@
+Question 2 - Child Process Monitoring and Zombie Prevention
+============================================================
+
+Command:
+gcc process_monitor.c -o process_monitor
+
+Result:
+The C program compiled successfully and generated the
+process_monitor executable.
+
+------------------------------------------------------------
+
+Command:
+./process_monitor
+
+Output:
+
+Child 1 started with PID 2713
+Child 2 started with PID 2714
+Child 3 started with PID 2715
+Child 3 simulating unresponsive process...
+Child 1 completed normally.
+Child 2 completed normally.
+Child PID 2713 was collected successfully.
+Child PID 2714 was collected successfully.
+Child PID 2715 is still running. Sending SIGTERM.
+All child processes have been handled.
+
+------------------------------------------------------------
+
+Final Result:
+
+The program successfully created three child processes using fork().
+
+Child 1 and Child 2 completed normally and their termination
+statuses were collected by the parent process using waitpid().
+
+Child 3 simulated an unresponsive process by remaining active
+for a longer period. The parent detected that the process was
+still running and sent it the SIGTERM signal.
+
+The use of waitpid() ensures that terminated child processes
+are collected and do not remain as zombie processes.
+
+The program successfully demonstrated process creation,
+monitoring, zombie prevention, and signal-based termination.
